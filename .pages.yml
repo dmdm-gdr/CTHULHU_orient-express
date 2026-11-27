@@ -1,1 +1,51 @@
+media:
+  input: src/img
+  output: /img
 
+content:
+  - name: diari
+    label: Diari degli Investigatori
+    type: collection
+    path: src/diari
+    filename: "{fields.sessione}-{fields.autore}-{primary}.md"
+    view:
+      fields: [sessione, autore, tappa, title]
+      primary: title
+      sort: [sessione]
+      default:
+        sort: sessione
+        order: desc
+    fields:
+      - name: title
+        label: Titolo dell'annotazione
+        type: string
+        required: true
+      - name: sessione
+        label: Numero Sessione
+        type: number
+        required: true
+      - name: autore
+        label: Nome dell'Investigatore
+        type: select
+        options:
+          values:
+            - Prof. Arthur Pendelton
+            - Dott.ssa Clara Vance
+            - Ispettore Henri Moreau
+            - Contessa Elena Rostova
+        required: true
+      - name: tappa
+        label: Tappa del Viaggio (es. Londra, Parigi, Losanna, Milano...)
+        type: string
+        required: true
+      - name: data_ingame
+        label: Data nel 1923 (es. 12 Gennaio 1923)
+        type: string
+        required: true
+      - name: sanita_note
+        label: Stato d'animo / Condizione (opzionale)
+        type: string
+      - name: body
+        label: Resoconto dal punto di vista del personaggio
+        type: rich-text
+        required: true
