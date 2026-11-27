@@ -1,1 +1,99 @@
+---
+layout: base.njk
+---
 
+<section class="filters-bar">
+  <div class="filter-group">
+    <label for="filter-autore">Investigatore:</label>
+    <select id="filter-autore">
+      <option value="all">Tutti i Passeggeri</option>
+    </select>
+  </div>
+
+  <div class="filter-group">
+    <label for="filter-tappa">Tappa Ferroviaria:</label>
+    <select id="filter-tappa">
+      <option value="all">Tutte le Tappe</option>
+    </select>
+  </div>
+
+  <button id="toggle-order" class="btn-deco" type="button">Ordine: Cronologico ↑</button>
+</section>
+
+<section id="diari-container" class="diari-list">
+  {% for entry in collections.diari %}
+  <article class="diary-card" 
+           data-autore="{{ entry.data.autore }}" 
+           data-tappa="{{ entry.data.tappa }}"
+           data-sessione="{{ entry.data.sessione }}">
+    <div class="card-stamp">
+      <span class="session-badge">Sessione {{ entry.data.sessione }}</span>
+      <span class="route-badge">{{ entry.data.tappa }} — {{ entry.data.data_ingame }}</span>
+    </div>
+
+    <h2 class="entry-title">{{ entry.data.title }}</h2>
+    
+    <div class="author-line">
+      Dalle carte di: <strong>{{ entry.data.autore }}</strong>
+      {% if entry.data.sanita_note %}
+        <span class="condition-tag">[{{ entry.data.sanita_note }}]</span>
+      {% endif %}
+    </div>
+
+    <div class="entry-body">
+      {{ entry.templateContent | safe }}
+    </div>
+  </article>
+  {% endfor %}
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const cards = Array.from(document.querySelectorAll(".diary-card"));
+    const selectAutore = document.getElementById("filter-autore");
+    const selectTappa = document.getElementById("filter-tappa");
+    const btnOrder = document.getElementById("toggle-order");
+    const container = document.getElementById("diari-container");
+    let ascending = true;
+
+    // Popola dinamicamente i filtri dai diari esistenti
+    const autori = [...new Set(cards.map(c => c.dataset.autore))].sort();
+    const tappe = [...new Set(cards.map(c => c.dataset.tappa))];
+
+    autori.forEach(a => {
+      const opt = document.createElement("option");
+      opt.value = a; opt.textContent = a;
+      selectAutore.appendChild(opt);
+    });
+
+    tappe.forEach(t => {
+      const opt = document.createElement("option");
+      opt.value = t; opt.textContent = t;
+      selectTappa.appendChild(opt);
+    });
+
+    function applyFilters() {
+      const fAutore = selectAutore.value;
+      const fTappa = selectTappa.value;
+      cards.forEach(card => {
+        const matchA = fAutore === "all" || card.dataset.autore === fAutore;
+        const matchT = fTappa === "all" || card.dataset.tappa === fTappa;
+        card.style.display = (matchA && matchT) ? "block" : "none";
+      });
+    }
+
+    selectAutore.addEventListener("change", applyFilters);
+    selectTappa.addEventListener("change", applyFilters);
+
+    btnOrder.addEventListener("click", () => {
+      ascending = !ascending;
+      btnOrder.textContent = ascending ? "Ordine: Cronologico ↑" : "Ordine: Più recenti ↓";
+      const sorted = cards.sort((a, b) => {
+        const sa = parseInt(a.dataset.sessione, 10);
+        const sb = parseInt(b.dataset.sessione, 10);
+        return ascending ? sa - sb : sb - sa;
+      });
+      sorted.forEach(card => container.appendChild(card));
+    });
+  });
+</script>
