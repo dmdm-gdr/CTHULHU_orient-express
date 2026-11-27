@@ -1,1 +1,30 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title or "Cronache del Simplon Orient Express — 1923" }}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@700&family=IM+Fell+English:ital@0;1&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/css/style.css' | url }}">
+</head>
+<body>
+  <div class="frame-outer">
+    <header class="ciwl-header">
+      <div class="emblem">✦ C.I.W.L. ✦</div>
+      <h1>Compagnie Internationale des Wagons-Lits</h1>
+      <p class="subtitle">Archivio Riservato dei Passeggeri — Tratta Londra · Parigi · Costantinopoli (1923)</p>
+      <div class="divider-gold"></div>
+    </header>
 
+    <main>
+      {{ content | safe }}
+    </main>
+
+    <footer class="ciwl-footer">
+      <p>Archivio della Campagna <em>Orrore sull'Orient Express</em> — Riservato agli Investigatori</p>
+    </footer>
+  </div>
+</body>
+</html>
